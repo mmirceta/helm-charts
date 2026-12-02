@@ -1,0 +1,13 @@
+whoami is deployed as {{ include "whoami.fullname" . }} in namespace {{ .Release.Namespace }}.
+{{- if and .Values.httpRoute.enabled .Values.httpRoute.hostnames }}
+
+Open it through the Gateway:
+{{- range .Values.httpRoute.hostnames }}
+  http(s)://{{ . }}{{ $.Values.httpRoute.path }}
+{{- end }}
+{{- else }}
+
+Try it locally:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "whoami.fullname" . }} 8080:{{ .Values.service.port }}
+  curl http://localhost:8080
+{{- end }}
