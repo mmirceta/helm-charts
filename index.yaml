@@ -1,0 +1,27 @@
+apiVersion: v1
+entries:
+  whoami:
+  - apiVersion: v2
+    appVersion: v1.12.0
+    created: "2026-12-02T20:47:44.366688671Z"
+    description: Tiny HTTP server that echoes the request (headers, client IP, pod
+      hostname). Handy for testing ingress and Gateway API routing.
+    digest: 870e8406683d6aa8533455064adca28794073f4b0b6a68eece6a7a061e4ace61
+    home: https://github.com/mmirceta/helm-charts
+    keywords:
+    - whoami
+    - echo
+    - gateway-api
+    - testing
+    maintainers:
+    - name: mmirceta
+      url: https://github.com/mmirceta
+    name: whoami
+    sources:
+    - https://github.com/mmirceta/helm-charts
+    - https://github.com/traefik/whoami
+    type: application
+    urls:
+    - https://github.com/mmirceta/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-02T20:47:44.36669898Z"
