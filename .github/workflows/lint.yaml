@@ -1,0 +1,27 @@
+name: Lint Charts
+
+on:
+  pull_request:
+    paths: ["charts/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/setup-helm@v4
+
+      - name: Lint and render every chart
+        run: |
+          for chart in charts/*/; do
+            helm lint "$chart"
+            helm template test "$chart" > /dev/null
+            helm template test "$chart" \
+              --set httpRoute.enabled=true \
+              --set 'httpRoute.parentRefs[0].name=gateway' \
+              --set 'httpRoute.hostnames[0]=whoami.example.com' > /dev/null
+          done

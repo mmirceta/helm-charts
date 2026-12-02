@@ -1,0 +1,63 @@
+# Default values for whoami.
+
+replicaCount: 1
+
+image:
+  repository: traefik/whoami
+  pullPolicy: IfNotPresent
+  # Defaults to the chart's appVersion.
+  tag: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+# Port whoami listens on inside the container.
+containerPort: 80
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Gateway API HTTPRoute. Needs the Gateway API CRDs and an existing Gateway.
+httpRoute:
+  enabled: false
+  annotations: {}
+  # Gateway(s) to attach to, e.g.
+  # parentRefs:
+  #   - name: gateway
+  #     namespace: nginx-gateway
+  #     sectionName: https
+  parentRefs: []
+  # e.g. [whoami.example.com]
+  hostnames: []
+  # Path match for the single rule; the backend is this chart's Service.
+  path: /
+  pathType: PathPrefix
+
+resources:
+  requests:
+    cpu: 5m
+    memory: 16Mi
+  limits:
+    cpu: 50m
+    memory: 32Mi
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+readinessProbe:
+  httpGet:
+    path: /health
+    port: http
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
